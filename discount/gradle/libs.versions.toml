@@ -1,9 +1,20 @@
 [versions]
-jvm = "2.2.20"
+# Kotlin JVM plugin (matches Kotlin 2.1.x)
+jvm = "2.1.10"
+
+# Ktor latest stable (3.1.x is correct)
 ktor = "3.1.2"
-reactor_core = "3.7.6"
-coroutines_reactor = "1.10.2"
-testcontainers = "1.20.6"
+
+# Coroutines Reactor bridge
+coroutines_reactor = "1.9.0"
+
+# Reactor Core stable
+reactor_core = "3.7.1"
+
+# Testcontainers stable
+testcontainers = "1.20.4"
+
+# MockK latest
 mockk = "1.13.17"
 [libraries]
 ktor_server_core_jvm = { group = "io.ktor", name = "ktor-server-core-jvm", version.ref = "ktor" }
@@ -47,3 +58,4 @@ ktor-test = [
 ]
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "jvm" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "jvm" }
