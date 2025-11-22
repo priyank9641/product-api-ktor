@@ -36,6 +36,6 @@ The test `same discount applied concurrently only once` will issue many concurre
 
 ## Notes
 
-Concurrency safety is enforced at DB level with a UNIQUE(product_id, discount_id) constraint and INSERT ... ON CONFLICT DO NOTHING.
+Concurrency safety is enforced at DB level with a UNIQUE(product_id, discount_id) constraint.
 
 Discounts are additive (sum of percentages). We cap total discounts just below 100% (99.99%) to avoid negative prices.

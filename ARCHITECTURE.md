@@ -14,7 +14,15 @@
 
 ### Concurrency approach:
 
-    DB-level uniqueness + INSERT ... ON CONFLICT DO NOTHING.
+    DB-level uniqueness.
+
+    If multiple parallel requests try to apply the same discount:
+    
+    One insert succeeds
+    
+    All others fail with Postgres SQLSTATE 23505 (unique_violation)
+    
+    These cases are treated as idempotent success (discount already applied)
 
     No in-memory locks or optimistic-locking; the DB is the source of truth and enforces idempotency and atomicity.
 
